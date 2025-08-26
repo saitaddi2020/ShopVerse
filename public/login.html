@@ -1,0 +1,75 @@
+<!-- ✅ login.html - SuperMall Login Page -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | SuperMall</title>
+  <link rel="stylesheet" href="styles/auth.css" />
+</head>
+<body>
+  <!-- 🏠 Home Link -->
+  <a href="index.html" class="home-button">🏠 Home</a>
+
+  <!-- 🔑 Login Container -->
+  <div class="login-container">
+    <h1>Welcome Back to SuperMall</h1>
+
+    <form id="loginForm">
+      <!-- 📧 Email Field -->
+      <div class="input-group floating-label">
+        <input type="email" id="email" required />
+        <label for="email">Email</label>
+      </div>
+
+      <!-- 🔒 Password Field -->
+      <div class="input-group floating-label">
+        <input type="password" id="password" required />
+        <label for="password">Password</label>
+        <span class="toggle-password" onclick="togglePassword()">👁</span>
+      </div>
+
+      <!-- 🛠 Options -->
+      <div class="options">
+        <label><input type="checkbox" id="rememberMe" /> Remember me</label>
+        <a href="#" id="forgotPassword">Forgot Password?</a>
+      </div>
+
+      <!-- 🚀 Buttons -->
+      <button type="submit" id="loginBtn">Login</button>
+      <div class="or-divider">OR</div>
+      <button type="button" id="googleLogin">Sign in with Google</button>
+
+      <!-- 📝 Signup Link -->
+      <p class="signup-text">
+        Don't have an account? <a href="register.html">Sign Up</a>
+      </p>
+    </form>
+
+    <!-- ⏳ Loading Spinner -->
+    <div id="spinner" class="spinner hidden"></div>
+    <p class="error-message" id="errorMessage"></p>
+  </div>
+
+  <!-- 👁 Show/Hide Password -->
+  <script>
+    function togglePassword() {
+      const pwd = document.getElementById("password");
+      pwd.type = pwd.type === "password" ? "text" : "password";
+    }
+  </script>
+
+  <!-- ✅ Firebase SDKs (compat version) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+
+  <!-- ✅ Your Firebase Config (initializes app and globals) -->
+  <script src="scripts/firebase/firebaseConfig.js"></script>
+
+  <!-- ✅ Login Logic -->
+  <script src="scripts/pages/login.js"></script>
+</body>
+</html>

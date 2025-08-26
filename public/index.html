@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopVerse - Your One-Stop Online Mall</title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="images/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-container">
+            <a href="index.html" class="logo-link">
+                <img src="images/logo.png" alt="ShopVerse Logo" class="logo" />
+                <span>ShopVerse</span>
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    </ul>
+            </nav>
+            <div class="auth-links">
+                <a href="login.html" id="loginBtn" class="btn btn-secondary">Login</a>
+                <a href="register.html" id="registerBtn" class="btn btn-primary">Register</a>
+                <button id="logoutBtn" class="btn btn-secondary" style="display:none;">Logout</button>
+            </div>
+            <button id="hamburger-menu" class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Welcome to Your Local Digital Mall</h1>
+                <p>Your one-stop destination for catering, groceries, and more, delivered right to your doorstep.</p>
+                <a href="register.html" class="btn btn-primary cta-button">Start Shopping</a>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <h2>How It Works</h2>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-icon">🔎</div>
+                    <h3>Browse Shops</h3>
+                    <p>Explore a variety of local merchants and find what you need.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">🛒</div>
+                    <h3>Place Your Order</h3>
+                    <p>Add items to your cart and check out with our secure system.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">🚚</div>
+                    <h3>Get It Delivered</h3>
+                    <p>Relax while your order is prepared and delivered to you swiftly.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="featured-shops">
+            <h2>Featured Shops</h2>
+            <div id="featured-shops-grid" class="shops-grid">
+                <p>Loading featured shops...</p>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Join Our Community</h2>
+            <p>Whether you're a shopper or a merchant, ShopVerse is the place for you.</p>
+            <div class="cta-buttons">
+                <a href="register.html" class="btn btn-primary">Sign Up to Shop</a>
+                <a href="register.html" class="btn btn-secondary">Become a Merchant</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-links">
+                <a href="about.html">About Us</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+            </div>
+            <div class="footer-social">
+                </div>
+            <p>&copy; 2025 ShopVerse. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    
+    <script type="module" src="scripts/pages/home.js"></script>
+</body>
+</html>

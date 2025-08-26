@@ -1,0 +1,43 @@
+rules_version = '2';
+
+// Define rules for the default storage bucket
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Rule 1: Public Images
+    // Allow anyone to read images from the public `images` folder (e.g., logos, sample photos).
+    // No one should be able to write to this folder from the client-side.
+    match /images/{allPaths=**} {
+      allow read;
+      allow write: if false;
+    }
+
+    // Rule 2: User Profile Pictures
+    // Allow any authenticated user to upload their own profile picture.
+    // The file must be an image and under 5MB.
+    // Any authenticated user can view profile pictures.
+    match /profile_pictures/{userId}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if request.auth.uid == userId
+                   && request.resource.size < 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+    }
+
+    // Rule 3: Merchant Shop Images
+    // Allow any authenticated user (who should be a merchant, enforced by Firestore rules)
+    // to upload images for their own shop.
+    // The file must be an image and under 5MB.
+    // Any authenticated user can view shop images.
+    match /shop_images/{userId}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if request.auth.uid == userId
+                   && request.resource.size < 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+    }
+
+    // Default Deny Rule: Deny all other reads and writes to prevent unauthorized access.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

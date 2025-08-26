@@ -1,0 +1,7 @@
+<button id="logoutBtn">Logout</button>
+
+<script type="module">
+  import { logoutUser } from './scripts/firebase/authService.js';
+
+  document.getElementById("logoutBtn").addEventListener("click", logoutUser);
+</script>

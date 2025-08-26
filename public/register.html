@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register | Super Mall</title>
+  <link rel="stylesheet" href="styles/auth.css" />
+  <link rel="icon" href="images/logo.png" />
+</head>
+<body>
+  <a href="index.html" class="home-button">🏠 Home</a>
+
+  <div class="auth-container">
+    <form id="registerForm" class="auth-form">
+      <h2>Sign Up</h2>
+
+      <div class="input-group floating-label">
+        <input type="text" id="name" required />
+        <label for="name">Full Name</label>
+      </div>
+
+      <div class="input-group floating-label">
+        <input type="email" id="email" required />
+        <label for="email">Email Address</label>
+      </div>
+
+      <div class="input-group floating-label password-group">
+        <input type="password" id="password" required minlength="6" />
+        <label for="password">Password</label>
+        <span class="toggle-password" onclick="togglePassword()">👁</span>
+      </div>
+
+      <div class="input-group floating-label">
+        <select id="role" required>
+          <option value="">Select Role</option>
+          <option value="merchant">Merchant</option>
+          <option value="user">User</option>
+        </select>
+        <label for="role">Register As</label>
+      </div>
+
+      <label class="remember-me">
+        <input type="checkbox" id="terms" required />
+        I agree to the terms & conditions
+      </label>
+
+      <button type="submit" class="btn primary-btn">
+        <span id="registerSpinner" class="spinner hidden"></span>
+        Sign Up
+      </button>
+
+      <p class="switch-link">Already have an account? <a href="login.html">Login</a></p>
+    </form>
+  </div>
+
+  <!-- ✅ Password toggle -->
+  <script>
+    function togglePassword() {
+      const pwd = document.getElementById("password");
+      pwd.type = pwd.type === "password" ? "text" : "password";
+    }
+  </script>
+
+  <!-- ✅ Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+
+  <!-- ✅ Firebase Init -->
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDgdObv5UhcMWUg4gyetjXLbrcE5CFXqqE",
+      authDomain: "shopverse-91518.firebaseapp.com",
+      projectId: "shopverse-91518",
+      storageBucket: "shopverse-91518.firebasestorage.app",
+      messagingSenderId: "931189386894",
+      appId: "1:931189386894:web:0efa4f236349809587a3df"
+    };
+    firebase.initializeApp(firebaseConfig);
+  </script>
+
+  <!-- ✅ Registration Logic -->
+  <script>
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    const storage = firebase.storage();
+    const messaging = firebase.messaging();
+
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const role = document.getElementById("role").value;
+
+      if (!name || !email || !password || !role) {
+        alert("Please fill all required fields.");
+        return;
+      }
+
+      try {
+        // ✅ Create user
+        const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+        const user = userCredential.user;
+
+        // ✅ Get FCM token (optional)
+        let fcmToken = "";
+        try {
+          const permission = await Notification.requestPermission();
+          if (permission === "granted") {
+            fcmToken = await messaging.getToken();
+          }
+        } catch (tokenError) {
+          console.warn("FCM token not retrieved:", tokenError.message);
+        }
+
+        // ✅ Save to Firestore
+        await db.collection("users").doc(user.uid).set({
+          uid: user.uid,
+          name,
+          email,
+          role,
+          fcmToken,
+          createdAt: new Date().toISOString()
+        });
+
+        // Find this part of your script inside register.html
+// ... previous code for creating user and saving to Firestore ...
+
+alert("Registration successful!");
+
+// UPDATED REDIRECT LOGIC
+if (role === "merchant") {
+  window.location.href = "merchant_dashboard.html";
+} else if (role === "user") {
+  window.location.href = "user_dashboard.html"; // <-- Add this line
+} else {
+  window.location.href = "index.html";
+}
+
+      } catch (error) {
+        console.error("Registration Error:", error);
+        alert(error.message);
+      }
+    });
+  </script>
+</body>
+</html>
